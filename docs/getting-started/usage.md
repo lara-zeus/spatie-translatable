@@ -253,6 +253,30 @@ class BlogPostsRelationManager extends RelationManager
 
 You can also override `public function getDefaultTranslatableLocale(): string` on a relation manager if you want to change its initial locale.
 
+## Using language tabs instead of `LocaleSwitcher`
+
+`spatie-translatable` intentionally handles only the backend translation logic and provides `LocaleSwitcher` as a header action, leaving you free to use any UI components you prefer for translation inputs.
+
+If you want grouped language tabs per field or section (instead of or alongside the top `LocaleSwitcher` dropdown), we recommend using [Filament Translatable Tabs](https://github.com/Abdulmajeed-Jamaan/filament-translatable-tabs), which lets you group inputs per language and customize them as needed:
+
+```bash
+composer require abdulmajeed-jamaan/filament-translatable-tabs
+```
+
+Then wrap your translatable form fields with `TranslatableTabs::make()`:
+
+```php
+use AbdulmajeedJamaan\FilamentTranslatableTabs\TranslatableTabs;
+use Filament\Forms\Components\TextInput;
+
+TranslatableTabs::make()
+    ->schema([
+        TextInput::make('title')->required(),
+    ]);
+```
+
+> **Note:** Check the [Filament Translatable Tabs documentation](https://github.com/Abdulmajeed-Jamaan/filament-translatable-tabs) for full configuration and customization options, or explore other translation UI packages in the [Filament plugins directory](https://filamentphp.com/plugins).
+
 ## Publishing translations
 
 If you wish to translate the package (including the locale switcher label and translatable field icon tooltip), you may publish the language files using:
