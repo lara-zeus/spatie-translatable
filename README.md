@@ -1,5 +1,5 @@
 <p align="center">
-<a href="https://larazeus.com"><img src="https://larazeus.com/images/lara-zeus-spatie-translatable.webp" /></a>
+<a href="https://larazeus.com"><img src="https://larazeus.com/images/lara-zeus-spatie-translatable.webp?v=1" /></a>
 </p>
 
 <h4 align="center">Lara Zeus Translatable is Filament support for Spatie's Laravel Translatable package.</h4>
