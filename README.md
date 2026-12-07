@@ -1,99 +1,166 @@
 <p align="center">
-<a href="https://larazeus.com"><img src="https://larazeus.com/images/lara-zeus-spatie-translatable.webp?v=1" /></a>
+  <a href="https://larazeus.com/spatie-translatable">
+    <img src="https://larazeus.com/images/lara-zeus-spatie-translatable.webp?v=1" alt="Lara Zeus Spatie Translatable" />
+  </a>
 </p>
 
-<h4 align="center">Lara Zeus Translatable is Filament support for Spatie's Laravel Translatable package.</h4>
+<h3 align="center">Filament support for Spatie's Laravel Translatable package.</h3>
+
+<p align="center">
+  <a href="https://demo.larazeus.com">Live Demo</a>
+  ·
+  <a href="https://larazeus.com/docs/spatie-translatable">Documentation</a>
+  ·
+  <a href="https://github.com/lara-zeus/spatie-translatable/issues">Report Issue</a>
+</p>
 
 <p align="center">
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/lara-zeus/spatie-translatable.svg?style=flat-square)](https://packagist.org/packages/lara-zeus/spatie-translatable)
-[![Code Style](https://img.shields.io/github/actions/workflow/status/lara-zeus/spatie-translatable/fix-php-code-style-issues.yml?label=code-style&flat-square)](https://github.com/lara-zeus/spatie-translatable/actions?query=workflow%3Afix-php-code-style-issues+branch%3A2.x)
+[![Tests](https://img.shields.io/github/actions/workflow/status/lara-zeus/spatie-translatable/run-tests.yml?label=tests&style=flat-square&branch=2.x)](https://github.com/lara-zeus/spatie-translatable/actions?query=workflow%3Arun-tests+branch%3A2.x)
+[![Code Style](https://img.shields.io/github/actions/workflow/status/lara-zeus/spatie-translatable/fix-php-code-style-issues.yml?label=code-style&style=flat-square&branch=2.x)](https://github.com/lara-zeus/spatie-translatable/actions?query=workflow%3Afix-php-code-style-issues+branch%3A2.x)
 [![Total Downloads](https://img.shields.io/packagist/dt/lara-zeus/spatie-translatable.svg?style=flat-square)](https://packagist.org/packages/lara-zeus/spatie-translatable)
-[![Total Downloads](https://img.shields.io/github/stars/lara-zeus/spatie-translatable?style=flat-square)](https://github.com/lara-zeus/spatie-translatable)
+[![Total Stars](https://img.shields.io/github/stars/lara-zeus/spatie-translatable?style=flat-square)](https://github.com/lara-zeus/spatie-translatable)
+[![Plumb score](https://plumbphp.dev/badges/lara-zeus/spatie-translatable/composite.svg)](https://plumbphp.dev/lara-zeus/spatie-translatable)
 
 </p>
 
-> [!IMPORTANT]  
+<p align="center">
+  <em>If you find Spatie Translatable useful, please consider giving it a star ⭐</em>
+</p>
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Support Filament](#support-filament)
+- [Features](#features)
+- [Compatibility & Requirements](#compatibility--requirements)
+- [Quick Start](#quick-start)
+- [Testing & Quality Checks](#testing--quality-checks)
+- [Support & Community](#support--community)
+- [Contributing & Security](#contributing--security)
+- [Credits & License](#credits--license)
+
+---
+
+## Overview
+
+**Lara Zeus Spatie Translatable** is built on the [TALL stack](https://tallstack.dev/) and [Filament](https://filamentphp.com). It is a maintained fork of the [Filament Spatie Laravel Translatable plugin](https://github.com/filamentphp/spatie-laravel-translatable-plugin) that adds multi-locale editing, validation, and relationship translation support for `spatie/laravel-translatable`.
+
+> [!IMPORTANT]
 > This plugin is for Filament v4 (`v1.x`) and v5 (`v2.x`). If you're looking for Filament v3 support, please check the [translatable](https://github.com/lara-zeus/translatable) repository.
+
+---
 
 ## Support Filament
 
 <a href="https://github.com/sponsors/danharrin">
-<img alt="filament-logo" src="https://larazeus.com/images/filament-sponsor-banner.webp">
+  <img alt="Sponsor Filament" src="https://larazeus.com/images/filament-sponsor-banner.webp" />
 </a>
 
-## Versions
-
-| Plugin Version | Filament Version |
-| --- |------------------|
-| `v1.x` | `v4.x`           |
-| `v2.x` | `v5.x`           |
-
-## Introduction
-
-This repository is a fork of the [Filament Spatie Laravel Translatable plugin](https://github.com/filamentphp/spatie-laravel-translatable-plugin), [Lara Zeus](https://larazeus.com).
-
-Our objective is to address existing issues, introduce additional features, and enhance the overall functionality of the plugin.
-
-We are committed to providing ongoing improvements and welcome contributions and suggestions from the community.
+---
 
 ## Features
 
-- 🔥 Using Spatie translatable package
-- 🔥 Default translatable locales & custom locale labels
-- 🔥 Locale Switcher with optional session persistence
-- 🔥 Support for create, edit, list, view, and manage pages
-- 🔥 Optional validation across all configured locales (`validateAllLocales()`)
-- 🔥 Optional fallback locale support (`useFallbackLocale()`)
-- 🔥 Optional translatable field icons (`showIcon()`)
-- 🔥 Setting the translatable locales for a particular resource
-- 🔥 Translating relationships in forms and relation managers
+### Locale Management
+- **Default & Custom Locale Labels** — Configure default translatable locales and customize locale display labels.
+- **Locale Switcher** — Header action with optional session persistence (`persist()`).
+- **Per-Resource Locales** — Override `getTranslatableLocales()` and `getDefaultTranslatableLocale()` on any resource.
+- **Translatable Field Icons** — Optional indicator icons on translatable fields (`showIcon()`).
 
-## Full Documentation
+### Pages, Validation & Relationships
+- **Full Resource Page Support** — Works across `ListRecords`, `CreateRecord`, `EditRecord`, `ViewRecord`, and `ManageRecords`.
+- **All-Locale Validation** — Optional validation across all configured locales (`validateAllLocales()`).
+- **Fallback Locale Support** — Optional fallback locale resolution (`useFallbackLocale()`).
+- **Relationship Translation** — Supports translating related models in forms, repeaters, and relation managers.
 
-> Visit our website to get the complete documentation: https://larazeus.com/docs/spatie-translatable
+---
 
-### Important Note on Using the Locale Switcher
+## Compatibility & Requirements
 
-Please be aware that there are some known limitations when using the locale switcher with certain complex field types.
+| Spatie Translatable Version | Filament Version |
+| :--- | :--- |
+| `v2.x` | `v5.x` |
+| `v1.x` | `v4.x` |
 
-To avoid potential issues, we recommend disabling the locale switcher and using the specified field types instead.
+- **PHP**: `^8.1`
+- **Extensions**: `ext-intl`
 
-#### Available Components for Translatable Fields:
+---
 
-* https://filamentphp.com/plugins/solution-forest-translate-field
-* https://filamentphp.com/plugins/mvenghaus-translatable-inline
-* https://filamentphp.com/plugins/outerweb-translatable-fields
-* https://filamentphp.com/plugins/34ml-translatable-field
+## Quick Start
 
-You can also create your own custom fields. Please refer to the following example:
+> [!TIP]
+> Want a pre-configured starter project? Check out the [Zeus Starter Kit](https://github.com/lara-zeus/zeus).
 
-* https://github.com/lara-zeus/chaos/blob/1.x/src/Forms/Components/MultiLang.php
+### 1. Install via Composer
 
-## Changelog
+```bash
+composer require lara-zeus/spatie-translatable
+```
 
-Please see [CHANGELOG](CHANGELOG.md) for more information on recent changes.
+### 2. Register the Plugin in Your Filament Panel
 
-## Support
-available support channels:
-* open an issue on [GitHub](https://github.com/lara-zeus/spatie-translatable/issues)
-* Email us using the [contact center](https://larazeus.com/contact-us)
+Add `SpatieTranslatablePlugin::make()` to your panel provider (e.g. `AdminPanelProvider`):
 
-## Contributing
+```php
+use LaraZeus\SpatieTranslatable\SpatieTranslatablePlugin;
 
-Please see [CONTRIBUTING](CONTRIBUTING.md) for details.
+->plugin(
+    SpatieTranslatablePlugin::make()
+        ->defaultLocales(['en', 'ar'])
+)
+```
 
-## Security
+### 3. Apply the `Translatable` Trait
 
-If you find any security-related issues, please email info@larazeus.com instead of using the issue tracker.
+Apply `LaraZeus\SpatieTranslatable\Resources\Concerns\Translatable` to your resource and the corresponding page `Translatable` trait plus `LocaleSwitcher::make()` to your resource pages.
 
-## Credits
+For full configuration, relationship translation, and customization options, see the **[Full Documentation](https://larazeus.com/docs/spatie-translatable)**.
 
--   [Dan Harrin](https://github.com/danharrin)
--   [php coder](https://github.com/atmonshi)
--   [Mohamed Sabil](https://github.com/mohamedsabil83)
--   [All Contributors](../../contributors)
+---
 
-## License
+## Testing & Quality Checks
 
-The MIT License (MIT). Please have a look at [License File](LICENSE.md) for more information.
+To run the test suite, static analysis, and code-style checks locally:
+
+```bash
+# Run Pest test suite
+vendor/bin/pest
+
+# Run PHPStan / Larastan static analysis
+vendor/bin/phpstan analyse
+
+# Check & format code style with Laravel Pint
+vendor/bin/pint
+```
+
+---
+
+## Support & Community
+
+- **Documentation**: [larazeus.com/docs/spatie-translatable](https://larazeus.com/docs/spatie-translatable)
+- **Live Demo**: [demo.larazeus.com](https://demo.larazeus.com)
+- **GitHub Issues**: [Open an issue](https://github.com/lara-zeus/spatie-translatable/issues)
+- **Contact**: [larazeus.com/contact-us](https://larazeus.com/contact-us)
+
+---
+
+## Contributing & Security
+
+- **Changelog**: See [CHANGELOG.md](CHANGELOG.md) for recent releases and changes.
+- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on submitting pull requests.
+- **Security**: If you discover a security vulnerability, please email `info@larazeus.com` instead of using the public issue tracker.
+
+---
+
+## Credits & License
+
+- [Dan Harrin](https://github.com/danharrin)
+- [Lara Zeus](https://github.com/atmonshi)
+- [Mohamed Sabil](https://github.com/mohamedsabil83)
+- [All Contributors](../../contributors)
+
+Licensed under the **MIT License**. See [LICENSE.md](LICENSE.md) for details.
