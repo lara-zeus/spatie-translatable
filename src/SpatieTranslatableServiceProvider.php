@@ -99,7 +99,7 @@ class SpatieTranslatableServiceProvider extends ServiceProvider
                     $key,
                 );
             }
-        });
+        }, isImportant: true);
     }
 
     protected static function makeTranslatableFieldIcon(Field $field, TranslatableFieldIconPosition $position): ?Icon
