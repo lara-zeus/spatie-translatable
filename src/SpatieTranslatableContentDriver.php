@@ -7,11 +7,9 @@ use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
+use ReflectionFunction;
 
-use function Filament\Support\apply_search_constraint;
 use function Filament\Support\generate_search_column_expression;
-use function Filament\Support\generate_search_pattern;
-use function Filament\Support\generate_search_term_expression;
 
 class SpatieTranslatableContentDriver implements TranslatableContentDriver
 {
@@ -136,22 +134,31 @@ class SpatieTranslatableContentDriver implements TranslatableContentDriver
 
         $isCaseInsensitivityForced ??= true;
 
-        if (function_exists('Filament\Support\apply_search_constraint')) {
-            return apply_search_constraint(
+        $applySearchConstraint = 'Filament\Support\apply_search_constraint';
+        $generateSearchPattern = 'Filament\Support\generate_search_pattern';
+
+        if (function_exists($applySearchConstraint) && function_exists($generateSearchPattern)) {
+            /** @var string $pattern */
+            $pattern = (new ReflectionFunction($generateSearchPattern))->invoke($search, true, true, $databaseConnection);
+
+            (new ReflectionFunction($applySearchConstraint))->invoke(
                 $query,
                 $column,
-                generate_search_pattern($search, hasLeadingWildcard: true, hasTrailingWildcard: true, databaseConnection: $databaseConnection),
-                boolean: $whereClause === 'orWhere' ? 'or' : 'and',
-                isSearchForcedCaseInsensitive: $isCaseInsensitivityForced,
+                $pattern,
+                $whereClause === 'orWhere' ? 'or' : 'and',
+                false,
+                $isCaseInsensitivityForced,
             );
+
+            return $query;
         }
 
-        /**
-         * @var string $search
-         *
-         * @phpstan-ignore arguments.count
-         */
-        $search = generate_search_term_expression($search, $isCaseInsensitivityForced, $databaseConnection);
+        /** @var string $search */
+        $search = (new ReflectionFunction('Filament\Support\generate_search_term_expression'))->invoke(
+            $search,
+            $isCaseInsensitivityForced,
+            $databaseConnection,
+        );
 
         return $query->{$whereClause}(
             generate_search_column_expression($column, $isCaseInsensitivityForced, $databaseConnection),
