@@ -1,9 +1,9 @@
 <?php
 
 use Filament\Panel;
-use Illuminate\Contracts\Database\Query\Expression;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Database\Query\Grammars\PostgresGrammar;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -131,13 +131,17 @@ it('applies search constraints for sqlite and pgsql drivers', function () {
     $connection->shouldReceive('getQueryGrammar')->andReturn($grammar);
     $connection->shouldReceive('getConfig')->andReturn(null);
 
+    $baseQuery = Mockery::mock(QueryBuilder::class);
+    $baseQuery->shouldReceive('getGrammar')->andReturn($grammar);
+
     $query = Mockery::mock(Builder::class);
     $query->shouldReceive('getConnection')->andReturn($connection);
-    $query->shouldReceive('where')->once()->with(
-        Mockery::on(fn ($expr): bool => $expr instanceof Expression && str_contains((string) $expr->getValue($grammar), "->>'en'")),
-        'like',
-        '%test%'
+    $query->shouldReceive('getQuery')->andReturn($baseQuery);
+    $query->shouldReceive('whereRaw')->once()->with(
+        Mockery::on(fn (string $sql): bool => str_contains($sql, "->>'en'") && str_contains($sql, 'lower(case when 1 = 1 then ? else')),
+        ['%test%'],
+        'and'
     )->andReturnSelf();
 
-    expect($driver->applySearchConstraintToQuery($query, 'title', 'test', 'where', false))->toBe($query);
+    expect($driver->applySearchConstraintToQuery($query, 'title', 'test', 'where'))->toBe($query);
 });

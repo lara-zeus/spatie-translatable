@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Arr;
 
+use function Filament\Support\apply_search_constraint;
 use function Filament\Support\generate_search_column_expression;
+use function Filament\Support\generate_search_pattern;
 use function Filament\Support\generate_search_term_expression;
 
 class SpatieTranslatableContentDriver implements TranslatableContentDriver
@@ -134,6 +136,21 @@ class SpatieTranslatableContentDriver implements TranslatableContentDriver
 
         $isCaseInsensitivityForced ??= true;
 
+        if (function_exists('Filament\Support\apply_search_constraint')) {
+            return apply_search_constraint(
+                $query,
+                $column,
+                generate_search_pattern($search, hasLeadingWildcard: true, hasTrailingWildcard: true, databaseConnection: $databaseConnection),
+                boolean: $whereClause === 'orWhere' ? 'or' : 'and',
+                isSearchForcedCaseInsensitive: $isCaseInsensitivityForced,
+            );
+        }
+
+        /**
+         * @var string $search
+         *
+         * @phpstan-ignore arguments.count
+         */
         $search = generate_search_term_expression($search, $isCaseInsensitivityForced, $databaseConnection);
 
         return $query->{$whereClause}(
